@@ -1,16 +1,13 @@
 return {
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "Mofiqul/adwaita.nvim",
+    lazy = false,
     priority = 1000,
-    opts = {
-      transparent_background = true,
-    },
   },
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin-mocha",
+      colorscheme = "adwaita",
     },
   },
 }
