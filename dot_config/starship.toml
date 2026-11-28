@@ -7,12 +7,13 @@ $hostname$container\
 [](fg:user-bg bg:none)$os$username\
 [](fg:prev_bg bg:path-bg)$directory\
 ([](fg:prev_bg bg:git-bg)$git_state$git_branch$git_commit)\
-[](fg:prev_bg bg:none)$git_status\
+([](fg:prev_bg bg:git-status-bg)$git_status)\
+[](fg:prev_bg bg:none)\
 $fill\
 (\
 ([](fg:duration-bg bg:prev_bg)$cmd_duration)\
 ([](fg:error-bg bg:prev_bg)$status)\
-[](fg:prev_bg bg:none)\
+[](fg:prev_bg)\
 )
 $character"""
 
@@ -121,22 +122,23 @@ style = 'fg:git-fg bg:git-bg'
 format = '[  $hash $tag]($style)'
 
 [git_status]
-conflicted = '[(=$count)](fg:git-conflicted)'
-ahead = '[(⇡$count)](fg:git-ahead)'
-behind = '[(⇣$count)](fg:git-behind)'
-diverged = '[(⇣$behind_count)](fg:git-behind)[(⇡$ahead_count)](fg:git-ahead)'
-untracked = '[(?$count)](fg:git-untracked)'
-stashed = '[(\$$count)](fg:git-stashed)'
-modified = '[(!$count)](fg:git-modified)'
-staged = '[(+$count)](fg:git-staged)'
-renamed = '[(»$count)](fg:git-renamed)'
-deleted = '[(✘$count)](fg:git-deleted)'
-typechanged = '[(T$count)](fg:git-typechanged)'
-format = """( \
+conflicted = '[(=$count)](fg:git-conflicted bg:git-status-bg)'
+ahead = '[(⇡$count)](fg:git-ahead bg:git-status-bg)'
+behind = '[(⇣$count)](fg:git-behind bg:git-status-bg)'
+diverged = '[(⇣$behind_count)](fg:git-behind bg:git-status-bg)[(⇡$ahead_count)](fg:git-ahead bg:git-status-bg)'
+untracked = '[(?$count)](fg:git-untracked bg:git-status-bg)'
+stashed = '[(\$$count)](fg:git-stashed bg:git-status-bg)'
+modified = '[(!$count)](fg:git-modified bg:git-status-bg)'
+staged = '[(+$count)](fg:git-staged bg:git-status-bg)'
+renamed = '[(»$count)](fg:git-renamed bg:git-status-bg)'
+deleted = '[(✘$count)](fg:git-deleted bg:git-status-bg)'
+typechanged = '[(T$count)](fg:git-typechanged bg:git-status-bg)'
+style = 'bg:git-status-bg'
+format = """[( \
 $ahead_behind$conflicted\
 $staged$renamed$typechanged$deleted\
 $modified$untracked$stashed\
-)"""
+)]($style)"""
 
 [fill]
 symbol = ' · '
@@ -197,17 +199,18 @@ root-bg = 'red'
 path-fg = 'black'
 path-bg = 'blue'
 git-fg = 'black'
-git-bg = 'green'
-git-ahead = 'green'
-git-behind = 'red'
-git-conflicted = 'red'
-git-staged = 'green'
-git-renamed = 'blue'
-git-typechanged = 'cyan'
-git-deleted = 'red'
-git-modified = 'yellow'
-git-untracked = 'blue'
-git-stashed = 'yellow'
+git-bg = 'bright-green'
+git-status-bg = 'black'
+git-ahead = 'bright-green'
+git-behind = 'bright-red'
+git-conflicted = 'bright-red'
+git-staged = 'bright-green'
+git-renamed = 'bright-blue'
+git-typechanged = 'bright-cyan'
+git-deleted = 'bright-red'
+git-modified = 'bright-yellow'
+git-untracked = 'bright-blue'
+git-stashed = 'bright-yellow'
 fill = 'white'
 jobs = 'cyan'
 duration-fg = 'black'
