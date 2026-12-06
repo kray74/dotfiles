@@ -1,0 +1,2 @@
+[misc]
+ignore_failures = ["chezmoi", "git_repos"]
