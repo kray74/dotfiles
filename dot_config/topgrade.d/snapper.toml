@@ -1,0 +1,5 @@
+[pre_commands]
+"snapper pre snapshot" = "sudo snapper -c root create -t pre -c number -d 'topgrade pre' -p > /tmp/topgrade_snapper_pre"
+
+[post_commands]
+"snapper post snapshot" = "sudo snapper -c root create -t post -c number -d 'topgrade post' --pre-number $(cat /tmp/topgrade_snapper_pre); sudo rm -f /tmp/topgrade_snapper_pre"
