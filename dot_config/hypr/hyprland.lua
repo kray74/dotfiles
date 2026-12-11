@@ -351,5 +351,27 @@ hl.window_rule({
 	float = true,
 })
 
+-- noctalia layer animations
+-- https://docs.noctalia.dev/noctalia/compositor-settings/hyprland/?section=layer-animations#layer-animations
+hl.layer_rule({
+	name = "noctalia-no-anim",
+	match = {
+		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+	},
+	no_anim = true,
+})
+
+--[[
+hl.layer_rule({
+	name = "noctalia-blue",
+	match = {
+		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+	},
+	ignore_alpha = 0.5,
+	blur = true,
+	blur_popups = true,
+})
+]]
+
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
