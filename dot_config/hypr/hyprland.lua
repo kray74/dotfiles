@@ -1,16 +1,4 @@
-------------------
----- MONITORS ----
-------------------
-
--- See https://wiki.hypr.land/configuring/core/monitors/
-hl.monitor({
-	output = "",
-	mode = "2560x1440@165",
-	position = "auto",
-	scale = "auto",
-	vrr = 3,
-})
-
+require("monitors")
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
