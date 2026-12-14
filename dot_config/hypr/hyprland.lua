@@ -2,6 +2,7 @@ require("monitors")
 require("input")
 require("env")
 require("bind")
+require("tearing")
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
