@@ -3,31 +3,6 @@ require("input")
 require("env")
 require("bind")
 require("tearing")
----------------------
----- MY PROGRAMS ----
----------------------
-
--- Set programs that you use
-local ipc = "noctalia msg "
-
--------------------
----- AUTOSTART ----
--------------------
-
--- See https://wiki.hypr.land/configuring/core/autostart/
-
--- Autostart necessary processes (like notifications daemons, status bars, etc.)
--- Or execute your favorite apps at launch like this:
---
--- hl.on("hyprland.start", function ()
---   hl.exec_cmd(terminal)
---   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
--- end)
-
-hl.on("hyprland.start", function()
-	hl.exec_cmd("noctalia")
-end)
 
 -----------------------
 ----- PERMISSIONS -----
@@ -58,11 +33,6 @@ hl.config({
 		gaps_out = 20,
 
 		border_size = 2,
-
-		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
-		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
 		resize_on_border = false,
@@ -189,20 +159,6 @@ hl.config({
 	},
 })
 
----------------------
----- KEYBINDINGS ----
----------------------
-
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
-
--- noctalia
-hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
-hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"))
-
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
@@ -235,6 +191,7 @@ hl.window_rule({
 	no_focus = true,
 })
 
+require("noctalia-shell")
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
@@ -251,28 +208,6 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
-
--- noctalia layer animations
--- https://docs.noctalia.dev/noctalia/compositor-settings/hyprland/?section=layer-animations#layer-animations
-hl.layer_rule({
-	name = "noctalia-no-anim",
-	match = {
-		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-	},
-	no_anim = true,
-})
-
---[[
-hl.layer_rule({
-	name = "noctalia-blue",
-	match = {
-		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-	},
-	ignore_alpha = 0.5,
-	blur = true,
-	blur_popups = true,
-})
-]]
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
