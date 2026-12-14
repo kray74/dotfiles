@@ -1,4 +1,4 @@
-local mainMod = require("bind_base").mainMod
+local mainMod = require("bind-base").mainMod
 
 local terminal = "kitty"
 local fileManager = "nautilus"
