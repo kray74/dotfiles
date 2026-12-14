@@ -6,4 +6,8 @@ hl.config({
 		numlock_by_default = true,
 		follow_mouse = 1,
 	},
+
+	misc = {
+		middle_click_paste = false,
+	},
 })
