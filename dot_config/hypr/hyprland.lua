@@ -11,19 +11,35 @@ require("tearing")
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
 	general = {
+		layout = "dwindle",
 		gaps_in = 5,
-		gaps_out = 20,
-
+		gaps_out = 10,
 		border_size = 2,
+		no_focus_fallback = true,
 	},
 
 	decoration = {
-		rounding = 10,
-
-		},
-
+		rounding = 15,
+		dim_special = 0.4,
 	},
 
+	group = {
+		groupbar = {
+			height = 24,
+			font_size = 16,
+			keep_upper_gap = false,
+			gradients = true,
+			gradient_rounding = 10,
+			indicator_height = 0,
+		},
+	},
+
+	opengl = {
+		nvidia_anti_flicker = true,
+	},
+
+	ecosystem = {
+		no_donation_nag = true,
 	},
 })
 
