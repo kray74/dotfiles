@@ -3,6 +3,7 @@ require("input")
 require("env")
 require("bind")
 require("tearing")
+require("nvidia")
 require("misc")
 
 -----------------------
@@ -32,10 +33,6 @@ hl.config({
 			gradient_rounding = 10,
 			indicator_height = 0,
 		},
-	},
-
-	opengl = {
-		nvidia_anti_flicker = true,
 	},
 })
 
