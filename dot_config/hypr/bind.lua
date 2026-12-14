@@ -3,6 +3,9 @@ local mainMod = require("bind-base").mainMod
 local terminal = "kitty"
 
 hl.config({
+	general = {
+		no_focus_fallback = true,
+	},
 	binds = {
 		drag_threshold = 20,
 		hide_special_on_workspace_change = true,
