@@ -3,6 +3,7 @@ require("input")
 require("env")
 require("bind")
 require("tearing")
+require("misc")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -35,10 +36,6 @@ hl.config({
 
 	opengl = {
 		nvidia_anti_flicker = true,
-	},
-
-	ecosystem = {
-		no_donation_nag = true,
 	},
 })
 
