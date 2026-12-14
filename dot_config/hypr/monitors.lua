@@ -10,6 +10,7 @@ hl.monitor({
 
 hl.config({
 	render = {
+		direct_scanout = 2,
 		send_content_type = true,
 	},
 })
