@@ -1,6 +1,7 @@
 require("monitors")
 require("config")
 require("bind")
+require("session")
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- "Smart gaps" / "No gaps when only"
