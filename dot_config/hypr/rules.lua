@@ -29,3 +29,37 @@ local drag_wayland = hl.window_rule({
 })
 -- TODO: remove if no issues found with rule disabled
 drag_wayland:set_enabled(false)
+
+-- gaming
+hl.window_rule({
+	name = "tag-steam-games",
+	match = { class = "^steam_app_.*" },
+	tag = "+game",
+})
+
+hl.window_rule({
+	name = "tag-wine-games",
+	match = { class = [[.*\.exe$]], fullscreen = true },
+	tag = "+game",
+})
+
+-- Catch wine games which starts in windowed mode and then goes fullscreen
+-- Static effects wont be applied from window rules!
+hl.on("window.fullscreen", function(window)
+	if window.class:match("%.exe$") then
+		hl.dispatch(hl.dsp.window.tag({ tag = "+game", window = window }))
+		hl.dispatch(hl.dsp.window.move({ window = window, workspace = "special:game" }))
+	end
+end)
+
+hl.window_rule({
+	name = "game-window-rules",
+	match = { tag = "game" },
+
+	-- static effects (applied only on window creation)
+	content = "game",
+	workspace = "special:game",
+
+	-- dynamic effects (applied at any time when tag added)
+	immediate = true,
+})
