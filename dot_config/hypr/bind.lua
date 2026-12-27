@@ -1,62 +1,137 @@
-local mainMod = require("bind-base").mainMod
+local base = require("bind-base")
+local mainMod = base.mainMod
+local manager = require("session").manager
 
 local terminal = "kitty"
+local browser = "flatpak run com.vivaldi.Vivaldi"
 
+--[[
+Special workspaces:
+magic - default scratchpad (visually below main workspaces)
+game - for fullscreen games (visually above main workspaces)
+]]
 
--- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + C", hl.dsp.window.close())
---[[hl.bind(
-	mainMod .. " + M",
-	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
-)]]
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
---hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
-hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
+-- Applications
+hl.bind(mainMod .. " + 1", hl.dsp.exec_raw(manager .. terminal), { description = "Launch terminal" })
+hl.bind(mainMod .. " + 2", hl.dsp.exec_raw(manager .. browser), { description = "Launch browser" })
 
--- move focus
-hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "l" }))
-hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "d" }))
-hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "u" }))
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "r" }))
+-- Windows
+hl.bind(mainMod .. " + q", hl.dsp.window.close(), { description = "Close window" })
+hl.bind(mainMod .. " + g", hl.dsp.group.toggle(), { description = "Toggle window group" })
+hl.bind(mainMod .. " + f", hl.dsp.window.float(), { description = "Toggle window floating" })
+hl.bind(
+	mainMod .. " + alt + f",
+	hl.dsp.window.fullscreen({ mode = "fullscreen" }),
+	{ description = "Toggle window fullscreen" }
+)
+hl.bind(mainMod .. " + c", hl.dsp.window.center(), { description = "Center window" })
 
--- move window inside workspace
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.move({ direction = "l", group_aware = true }))
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.move({ direction = "d", group_aware = true }))
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.move({ direction = "u", group_aware = true }))
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.move({ direction = "r", group_aware = true }))
+hl.bind(mainMod .. " + w", hl.dsp.submap("window"), { description = "Window management mode" })
+hl.define_submap("window", function()
+	hl.bind("escape", hl.dsp.submap("reset"))
 
--- move window between workspaces
-hl.bind(mainMod .. " + ALT + H", function()
-	hl.dispatch(hl.dsp.window.move({ out_of_group = true }))
-	hl.dispatch(hl.dsp.window.move({ workspace = "-1" }))
+	hl.bind("h", hl.dsp.focus({ direction = "l" }), { description = "Move focus left" })
+	hl.bind("j", hl.dsp.focus({ direction = "d" }), { description = "Move focus down" })
+	hl.bind("k", hl.dsp.focus({ direction = "u" }), { description = "Move focus up" })
+	hl.bind("l", hl.dsp.focus({ direction = "r" }), { description = "Move focus right" })
+
+	hl.bind(
+		"shift + h",
+		hl.dsp.window.move({ direction = "l", group_aware = true }),
+		{ description = "Move window left" }
+	)
+	hl.bind(
+		"shift + j",
+		hl.dsp.window.move({ direction = "d", group_aware = true }),
+		{ description = "Move window down" }
+	)
+	hl.bind(
+		"shift + k",
+		hl.dsp.window.move({ direction = "u", group_aware = true }),
+		{ description = "Move window up" }
+	)
+	hl.bind(
+		"shift + l",
+		hl.dsp.window.move({ direction = "r", group_aware = true }),
+		{ description = "Move window right" }
+	)
+
+	hl.bind("alt + h", function()
+		base.move_window_to_previous_workspace({ follow = false })
+	end, { description = "Silently move window to prevoius workspace" })
+	hl.bind("alt + j", function()
+		base.move_window_to_special_workspace({ follow = false })
+	end, { description = "Silently move window to the scratchpad" })
+	hl.bind("alt + k", function()
+		base.move_window_to_special_workspace({ workspace = "game", follow = false })
+	end, { description = "Silently move window to the game workspace" })
+	hl.bind("alt + l", function()
+		base.move_window_to_next_workspace({ follow = false })
+	end, { description = "Silently move window to next workspace" })
+
+	hl.bind("q", hl.dsp.window.close(), { description = "Close window" })
+
+	-- ignore other keys
+	hl.bind("catchall", hl.dsp.no_op())
 end)
-hl.bind(mainMod .. " + ALT + L", function()
-	hl.dispatch(hl.dsp.window.move({ out_of_group = true }))
-	hl.dispatch(hl.dsp.window.move({ workspace = "+1" }))
+
+-- dim inactive windows in window management mode
+hl.on("keybinds.submap", function(name)
+	if name == "window" then
+		hl.config({ decoration = { dim_inactive = true } })
+	elseif name == "" then
+		hl.config({ decoration = { dim_inactive = false } })
+	end
 end)
-hl.bind(mainMod .. " + ALT + S", function()
-	hl.dispatch(hl.dsp.window.move({ out_of_group = true }))
-	hl.dispatch(hl.dsp.window.move({ workspace = "special:magic" }))
-end)
+
+-- Workspaces
 
 -- switch workspaces
-for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-end
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + h", PrevWorkspace, { description = "Previous workspace" })
+hl.bind(mainMod .. " + j", hl.dsp.workspace.toggle_special("magic"), { description = "Toggle scratchpad" })
+hl.bind(mainMod .. " + k", hl.dsp.workspace.toggle_special("game"), { description = "Toggle game workspace" })
+hl.bind(mainMod .. " + l", NextWorkspace, { description = "Next workspace" })
+
+-- move window between workspaces
+hl.bind(
+	mainMod .. " + alt + h",
+	base.move_window_to_previous_workspace,
+	{ description = "Move window to the previous workspace" }
+)
+hl.bind(
+	mainMod .. " + alt + l",
+	base.move_window_to_next_workspace,
+	{ description = "Move window to the next workspace" }
+)
+hl.bind(
+	mainMod .. " + alt + j",
+	base.move_window_to_special_workspace,
+	{ description = "Move window to the scratchpad" }
+)
+hl.bind(mainMod .. " + alt + k", function()
+	base.move_window_to_special_workspace({ workspace = "game" })
+end, { description = "Move window to the game workspace" })
+
+-- Other
+hl.bind(mainMod .. " + s", hl.dsp.layout("swapsplit"), { description = "swap split" })
+hl.bind(mainMod .. " + alt + s", hl.dsp.layout("togglesplit"), { description = "toggle split" })
+
+-- reserved for overview or something similar
+hl.bind(mainMod .. " + tab", hl.dsp.no_op(), { description = "Reserved for future use" })
 
 -- media keys
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_raw("playerctl previous"), { locked = true, description = "Previous audio track" })
+hl.bind("XF86AudioNext", hl.dsp.exec_raw("playerctl next"), { locked = true, description = "Next audio track" })
+hl.bind(
+	"XF86AudioPause",
+	hl.dsp.exec_raw("playerctl play-pause"),
+	{ locked = true, description = "Play/pause audio track" }
+)
+hl.bind(
+	"XF86AudioPlay",
+	hl.dsp.exec_raw("playerctl play-pause"),
+	{ locked = true, description = "Play/pause audio track" }
+)
 
--- mouse binds
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-hl.bind(mainMod .. " + mouse:274", hl.dsp.window.close(), { click = true })
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "-1" }))
