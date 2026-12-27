@@ -79,3 +79,13 @@ hl.window_rule({
 	},
 	float = true,
 })
+
+hl.window_rule({
+	name = "disable-hdr-for-vivaldi",
+	match = {
+		class = "^Vivaldi.*",
+		fullscreen = true,
+	},
+	no_auto_hdr = true,
+	-- no_vrr = true
+})
