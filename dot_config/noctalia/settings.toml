@@ -87,6 +87,7 @@ show_close_buttons = false
 	current_workspace_only = true
 
 [theme]
+terminal_colors = "standard"
 
 	[theme.templates]
 	builtin_ids = [ "gtk3", "gtk4", "hyprland", "qt" ]
