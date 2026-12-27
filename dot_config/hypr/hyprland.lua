@@ -89,7 +89,7 @@ hl.window_rule({
 	no_focus = true,
 })
 
-require("noctalia-shell")
+require("shell")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
