@@ -33,11 +33,11 @@ if status is-interactive
     if command -v fzf >/dev/null 2>&1
         set -gx FZF_DEFAULT_OPTS --tabstop=4 \
             --walker-skip .git \
-            --border --wrap --reverse --info=inline-right --height 100% \
-            "--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8" \
-            "--color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc" \
-            "--color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8" \
-            "--color=selected-bg:#45475a"
+            --border --wrap --reverse --info=inline-right --height 100%
+        #"--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8" \
+        #"--color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc" \
+        #"--color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8" \
+        #"--color=selected-bg:#45475a"
 
         if command -v eza >/dev/null 2>&1
             set -gx FZF_ALT_C_OPTS --preview \"eza -1aF --color=always --icons=always {}\"
