@@ -2,16 +2,6 @@ local mainMod = require("bind-base").mainMod
 
 local terminal = "kitty"
 
-hl.config({
-	general = {
-		no_focus_fallback = true,
-	},
-	binds = {
-		drag_threshold = 20,
-		hide_special_on_workspace_change = true,
-		movefocus_cycles_groupfirst = true,
-	},
-})
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))

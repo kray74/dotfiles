@@ -6,11 +6,5 @@ hl.monitor({
 	position = "auto",
 	scale = "auto",
 	vrr = 3,
-})
 
-hl.config({
-	render = {
-		direct_scanout = 2,
-		send_content_type = true,
-	},
 })

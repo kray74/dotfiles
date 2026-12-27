@@ -1,40 +1,7 @@
 require("monitors")
-require("input")
+require("config")
 require("env")
 require("bind")
-require("tearing")
-require("nvidia")
-require("misc")
-
------------------------
----- LOOK AND FEEL ----
------------------------
-
--- Refer to https://wiki.hypr.land/configuring/core/config-options/
-hl.config({
-	general = {
-		layout = "dwindle",
-		gaps_in = 5,
-		gaps_out = 10,
-		border_size = 2,
-	},
-
-	decoration = {
-		rounding = 15,
-		dim_special = 0.4,
-	},
-
-	group = {
-		groupbar = {
-			height = 24,
-			font_size = 16,
-			keep_upper_gap = false,
-			gradients = true,
-			gradient_rounding = 10,
-			indicator_height = 0,
-		},
-	},
-})
 
 -- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
@@ -81,27 +48,6 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 --     border_size = 0,
 --     rounding    = 0,
 -- })
-
--- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
-hl.config({
-	dwindle = {
-		preserve_split = true, -- You probably want this
-	},
-})
-
--- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
-hl.config({
-	master = {
-		new_status = "master",
-	},
-})
-
--- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
-hl.config({
-	scrolling = {
-		fullscreen_on_one_column = true,
-	},
-})
 
 ----------------
 ---- LAYERS ----
