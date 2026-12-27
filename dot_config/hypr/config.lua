@@ -8,6 +8,10 @@ hl.config({
 		no_focus_fallback = true,
 	},
 
+	dwindle = {
+		preserve_split = true,
+	},
+
 	decoration = {
 		rounding = 15,
 		dim_special = 0.4,
@@ -50,32 +54,5 @@ hl.config({
 
 	ecosystem = {
 		no_donation_nag = true,
-	},
-})
-
--- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
-hl.config({
-	dwindle = {
-		preserve_split = true, -- You probably want this
-	},
-})
-
--- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
-hl.config({
-	master = {
-		new_status = "master",
-	},
-})
-
--- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
-hl.config({
-	scrolling = {
-		fullscreen_on_one_column = true,
-	},
-})
-
-hl.config({
-	layers = {
-		allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
 	},
 })

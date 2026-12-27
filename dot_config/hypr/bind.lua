@@ -5,12 +5,6 @@ local manager = require("session").manager
 local terminal = "kitty"
 local browser = "flatpak run com.vivaldi.Vivaldi"
 
---[[
-Special workspaces:
-magic - default scratchpad (visually below main workspaces)
-game - for fullscreen games (visually above main workspaces)
-]]
-
 -- Applications
 hl.bind(mainMod .. " + 1", hl.dsp.exec_raw(manager .. terminal), { description = "Launch terminal" })
 hl.bind(mainMod .. " + 2", hl.dsp.exec_raw(manager .. browser), { description = "Launch browser" })
