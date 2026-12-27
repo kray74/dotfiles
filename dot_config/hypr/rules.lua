@@ -70,3 +70,12 @@ hl.window_rule({
 	-- TODO: theme settings
 	border_color = "rgb(ffff00)",
 })
+
+hl.window_rule({
+	name = "openrgb-floating-settings",
+	match = {
+		class = [[org\.openrgb\.OpenRGB]],
+		title = "Audio settings",
+	},
+	float = true,
+})
