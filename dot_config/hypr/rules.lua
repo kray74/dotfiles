@@ -63,3 +63,10 @@ hl.window_rule({
 	-- dynamic effects (applied at any time when tag added)
 	immediate = true,
 })
+
+hl.window_rule({
+	name = "highlight-xwayland",
+	match = { xwayland = true },
+	-- TODO: theme settings
+	border_color = "rgb(ffff00)",
+})
