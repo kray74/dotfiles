@@ -5,6 +5,5 @@ hl.monitor({
 	sdrbrightness = 1.0,
 	position = "auto",
 	scale = "auto",
-	vrr = 3,
-
+	vrr = 2,
 })
