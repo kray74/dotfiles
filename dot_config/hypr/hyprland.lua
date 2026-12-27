@@ -1,6 +1,5 @@
 require("monitors")
 require("config")
-require("env")
 require("bind")
 
 -- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
