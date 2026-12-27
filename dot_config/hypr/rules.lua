@@ -89,3 +89,13 @@ hl.window_rule({
 	no_auto_hdr = true,
 	-- no_vrr = true
 })
+
+hl.window_rule({
+	name = "keepassxc-passkey-pin",
+	match = {
+		class = "org.keepassxc.KeePassXC",
+		title = "KeePassXC - учётные данные ключа доступа",
+		float = true,
+	},
+	pin = true,
+})
