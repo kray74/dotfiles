@@ -48,8 +48,6 @@ hl.on("config.reloaded", function()
 	hl.dispatch(hl.dsp.exec_raw(ipc .. "plugin kenn/keybind-cheatsheet:data all refresh"))
 end)
 
--- noctalia layer animations
--- https://docs.noctalia.dev/noctalia/compositor-settings/hyprland/?section=layer-animations#layer-animations
 hl.layer_rule({
 	name = "noctalia-no-anim",
 	match = {
@@ -59,11 +57,7 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-	name = "noctalia-blur",
-	match = {
-		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-	},
-	ignore_alpha = 0.5,
-	blur = true,
-	blur_popups = true,
+	name = "noctalia-dim-around",
+	match = { namespace = "^noctalia-(panel|window-switcher)$" },
+	dim_around = true,
 })
