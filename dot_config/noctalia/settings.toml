@@ -1,0 +1,154 @@
+[bar.default]
+start = [ "launcher", "workspaces", "special-workspaces" ]
+center = [ "clock", "notifications", "media_spacer", "media" ]
+end = [ "tray", "keyboard_layout", "color_picker", "group:g1" ]
+margin_ends = 0
+radius = 0
+scale = 1.1
+
+	[[bar.default.capsule_group]]
+	enabled = true
+	id = "g1"
+	members = [ "network", "bluetooth", "volume", "session" ]
+
+[bluetooth]
+connection_notifications = true
+
+[calendar]
+enabled = true
+
+[control_center]
+hidden_tabs = [ "monitor" ]
+
+	[[control_center.shortcuts]]
+	type = "wifi"
+
+	[[control_center.shortcuts]]
+	type = "bluetooth"
+
+	[[control_center.shortcuts]]
+	type = "dark_mode"
+
+	[[control_center.shortcuts]]
+	type = "caffeine"
+
+[desktop_widgets]
+enabled = false
+
+[idle]
+behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
+
+	[idle.behavior.screen-off]
+	action = "screen_off"
+	enabled = true
+	timeout = 600.0
+
+	[idle.behavior.lock]
+	action = "lock"
+	enabled = true
+	timeout = 900.0
+
+	[idle.behavior.lock-and-suspend]
+	action = "lock_and_suspend"
+	enabled = true
+	timeout = 1800.0
+
+[notification]
+layer = "overlay"
+newest_on_edge = true
+position = "top_center"
+
+[plugins]
+enabled = [ "jamesfeeder/special-workspaces" ]
+
+[shell]
+button_borders = false
+card_borders = false
+clipboard_history_max_entries = 10
+font_family = "Adwaita Sans"
+launch_apps_as_systemd_services = true
+polkit_agent = true
+screen_time_enabled = true
+show_close_buttons = false
+
+	[shell.keyboard_layout.custom_labels]
+	"English (US)" = "en"
+	Russian = "ru"
+
+	[shell.panel]
+	border_color = "primary"
+	border_width = 2.0
+	open_near_click_control_center = true
+
+	[shell.screenshot]
+	directory = "/home/kray/pictures/Снимки экрана"
+
+	[shell.window_switcher]
+	current_workspace_only = true
+
+[theme]
+
+	[theme.templates]
+	builtin_ids = [ "gtk3", "gtk4", "hyprland", "qt" ]
+	community_ids = [ "zed", "bat", "fzf", "lazygit", "yazi" ]
+
+[wallpaper]
+directory = "/home/kray/pictures/wallpapers"
+fill_mode = "stretch"
+
+[widget.bluetooth]
+hide_when_adapter_off = true
+
+[widget.clock]
+anchor = true
+format = "{:%a, %d %B %R }"
+
+	[widget.clock.actions]
+	right = "panel-toggle control-center"
+
+[widget.color_picker]
+enabled = false
+
+[widget.launcher]
+glyph = "grid-dots"
+
+	[widget.launcher.actions]
+	scroll_down = "exec hyprctl eval \"NextWorkspace()\""
+	scroll_up = "exec hyprctl eval \"PrevWorkspace()\""
+
+[widget.media]
+artist_first = true
+hide_when_no_media = true
+max_length = 400
+title_scroll = "on_hover"
+
+[widget.network]
+show_label = false
+
+[widget.media_spacer]
+length = 200
+type = "spacer"
+
+[widget.special-workspaces]
+hide_inactive = true
+interactive = false
+type = "jamesfeeder/special-workspaces:special-workspaces"
+
+[widget.tray]
+capsule = true
+hidden = [ "OpenRGB", "Easy Effects" ]
+
+[widget.volume]
+mute_color = "on_error_container"
+show_label = false
+
+[widget.workspaces]
+empty_color = "on_surface_variant"
+focused_color = "on_surface"
+occupied_color = "on_surface_variant"
+pill_scale = 0.6
+show_labels = false
+
+	[widget.workspaces.actions]
+	scroll_down = "exec hyprctl eval \"NextWorkspace()\""
+	scroll_up = "exec hyprctl eval \"PrevWorkspace()\""
