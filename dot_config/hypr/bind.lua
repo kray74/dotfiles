@@ -52,7 +52,7 @@ hl.define_submap("window", function()
 
 	hl.bind("alt + h", function()
 		base.move_window_to_previous_workspace({ follow = false })
-	end, { description = "Silently move window to prevoius workspace" })
+	end, { description = "Silently move window to previous workspace" })
 	hl.bind("alt + j", function()
 		base.move_window_to_special_workspace({ follow = false })
 	end, { description = "Silently move window to the scratchpad" })
@@ -64,6 +64,11 @@ hl.define_submap("window", function()
 	end, { description = "Silently move window to next workspace" })
 
 	hl.bind("q", hl.dsp.window.close(), { description = "Close window" })
+	hl.bind("f", hl.dsp.window.float(), { description = "Toggle window floating" })
+	hl.bind("s", hl.dsp.layout("swapsplit"), { description = "swap split" })
+	-- works with floating windows too
+	hl.bind("n", hl.dsp.window.cycle_next(), { description = "Focus next window" })
+	hl.bind("shift + n", hl.dsp.window.cycle_next({ next = false }), { description = "Focus previous window" })
 
 	-- ignore other keys
 	hl.bind("catchall", hl.dsp.no_op())
