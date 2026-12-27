@@ -1,2 +1,2 @@
 [misc]
-disable = ["toolbx", "distrobox", "containers", "node", "pip3", "tailscale"]
+disable = ["toolbx", "distrobox", "containers", "node", "pip3", "tailscale", "hyprpm"]
