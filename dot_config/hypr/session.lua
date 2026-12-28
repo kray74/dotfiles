@@ -2,8 +2,8 @@ local manager = "uwsm-app -- "
 
 -- autostart
 hl.on("hyprland.start", function()
-	hl.dispatch(hl.dsp.exec_raw(M.manager .. "flatpak run org.keepassxc.KeePassXC"))
-	hl.dispatch(hl.dsp.exec_raw(M.manager .. "flatpak run org.openrgb.OpenRGB"))
+	hl.dispatch(hl.dsp.exec_raw(manager .. "flatpak run org.keepassxc.KeePassXC"))
+	hl.dispatch(hl.dsp.exec_raw(manager .. "flatpak run org.openrgb.OpenRGB"))
 end)
 
 hl.window_rule({
