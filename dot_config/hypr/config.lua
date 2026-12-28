@@ -14,7 +14,12 @@ hl.config({
 
 	decoration = {
 		rounding = 15,
-		dim_special = 0.4,
+		-- for special workspace background
+		dim_special = 0.6,
+		-- for floating panels (e.g. launcher) background
+		dim_around = 0.6,
+		-- for inactive windows (e.g. in window submap)
+		dim_strength = 0.5,
 	},
 
 	group = {
