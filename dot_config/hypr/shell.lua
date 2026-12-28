@@ -1,4 +1,4 @@
-local mainMod = require("bind-base").mainMod
+local mainMod = require("binds").mainMod
 local ipc = "noctalia msg "
 
 hl.bind("Super_L", hl.dsp.exec_raw(ipc .. "panel-toggle launcher"), { release = true, description = "Launcher" })

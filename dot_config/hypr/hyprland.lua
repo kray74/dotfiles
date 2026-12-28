@@ -1,6 +1,6 @@
 require("monitors")
 require("config")
-require("bind")
+require("binds")
 require("session")
 require("animations")
 require("rules")

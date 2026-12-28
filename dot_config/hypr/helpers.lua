@@ -1,7 +1,5 @@
 local M = {}
 
-M.mainMod = "super"
-
 -- Returns previous workspace or nil if it does not exist.
 -- If a special workspace is active, returns the active non-special workspace
 ---@return HL.Workspace|nil

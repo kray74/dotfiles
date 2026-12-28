@@ -1,6 +1,6 @@
-local base = require("bind-base")
-local mainMod = base.mainMod
+local base = require("helpers")
 local manager = require("session").manager
+local mainMod = "super"
 
 local terminal = "kitty"
 local browser = "flatpak run com.vivaldi.Vivaldi"
@@ -134,3 +134,5 @@ hl.bind(
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+return { mainMod = mainMod }
