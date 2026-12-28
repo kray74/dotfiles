@@ -1,6 +1,4 @@
-local M = {}
-
-M.manager = "uwsm-app -- "
+local manager = "uwsm-app -- "
 
 -- autostart
 hl.on("hyprland.start", function()
@@ -20,4 +18,4 @@ hl.window_rule({
 	workspace = "special:magic silent",
 })
 
-return M
+return { manager = manager }

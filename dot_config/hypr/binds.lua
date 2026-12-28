@@ -1,5 +1,6 @@
 local base = require("helpers")
 local manager = require("session").manager
+local ipc = require("shell").ipc
 local mainMod = "super"
 
 local terminal = "kitty"
@@ -134,5 +135,50 @@ hl.bind(
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- shell
+hl.bind("super_l", hl.dsp.exec_raw(ipc .. "panel-toggle launcher"), { release = true, description = "Launcher" })
+
+hl.bind(mainMod .. " + v", hl.dsp.exec_raw(ipc .. "panel-toggle clipboard"), { description = "Clipboard manager" })
+
+hl.bind("alt + tab", hl.dsp.exec_raw(ipc .. "window-switcher hold"), { description = "Switch windows" })
+hl.bind(
+	"alt + shift + tab",
+	hl.dsp.exec_raw(ipc .. "window-switcher hold reverse"),
+	{ description = "Switch windows (reverse order)" }
+)
+
+hl.bind("print", hl.dsp.exec_raw(ipc .. "screenshot-annotate"), { description = "Screenshot tool" })
+hl.bind("alt + print", hl.dsp.exec_raw(ipc .. "screenshot-window"), { description = "Screenshot active window" })
+
+-- volume control
+hl.bind("XF86AudioMute", hl.dsp.exec_raw(ipc .. "volume-mute"), { locked = true, description = "Mute audio volume" })
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_raw(ipc .. "volume-up"),
+	{ locked = true, repeating = true, description = "Audio volume up" }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_raw(ipc .. "volume-down"),
+	{ locked = true, repeating = true, description = "Audio volume down" }
+)
+hl.bind(
+	mainMod .. " + mouse_down",
+	hl.dsp.exec_raw(ipc .. "volume-down"),
+	{ locked = true, submap_universal = true, description = "Audio volume down" }
+)
+hl.bind(
+	mainMod .. " + mouse_up",
+	hl.dsp.exec_raw(ipc .. "volume-up"),
+	{ locked = true, submap_universal = true, description = "Audio volume up" }
+)
+
+-- keybind cheatsheet plugin
+hl.bind(
+	mainMod .. " + f1",
+	hl.dsp.exec_raw(ipc .. "panel-toggle kenn/keybind-cheatsheet:cheatsheet"),
+	{ description = "Show keybind cheatsheet" }
+)
 
 return { mainMod = mainMod }
