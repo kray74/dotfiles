@@ -1,8 +1,45 @@
-local ipc = "noctalia msg "
+local M = {}
 
-hl.on("config.reloaded", function()
-	hl.dispatch(hl.dsp.exec_raw(ipc .. "plugin kenn/keybind-cheatsheet:data all refresh"))
-end)
+local ipc = "noctalia msg "
+M.ipc = ipc
+
+function M.toggle_launcher()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "panel-toggle launcher"))
+end
+
+function M.toggle_clipboard_manager()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "panel-toggle clipboard"))
+end
+
+--- @param reverse boolean?
+function M.window_switcher(reverse)
+	local rev = ""
+	if reverse then
+		rev = " reverse"
+	end
+
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "window-switcher hold" .. rev))
+end
+
+function M.screenshot_tool()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "screenshot-annotate"))
+end
+
+function M.screenshot_active_window()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "screenshot-window"))
+end
+
+function M.volume_mute()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "volume-mute"))
+end
+
+function M.volume_up()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "volume-up"))
+end
+
+function M.volume_down()
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "volume-down"))
+end
 
 hl.layer_rule({
 	name = "noctalia-no-anim",
@@ -18,4 +55,4 @@ hl.layer_rule({
 	dim_around = true,
 })
 
-return { ipc = ipc }
+return M
