@@ -53,8 +53,7 @@ hl.config({
 	},
 
 	render = {
-		direct_scanout = 2,
-		send_content_type = true,
+		direct_scanout = 1,
 	},
 
 	ecosystem = {
