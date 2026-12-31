@@ -6,7 +6,6 @@
 fish_add_path -pg "$HOME/.local/bin"
 
 if status is-interactive
-	fish_config theme choose default
 
 	if [ $TERM = xterm-kitty ]
 		abbr -a --position command ssh kitten ssh
