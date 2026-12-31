@@ -11,14 +11,14 @@ function M.toggle_clipboard_manager()
 	hl.dispatch(hl.dsp.exec_raw(ipc .. "panel-toggle clipboard"))
 end
 
---- @param reverse boolean?
-function M.window_switcher(reverse)
-	local rev = ""
-	if reverse then
-		rev = " reverse"
+--- @param opts {reverse: boolean?}
+function M.window_switcher(opts)
+	local reverse = ""
+	if opts and opts.reverse then
+		reverse = " reverse"
 	end
 
-	hl.dispatch(hl.dsp.exec_raw(ipc .. "window-switcher hold" .. rev))
+	hl.dispatch(hl.dsp.exec_raw(ipc .. "window-switcher hold" .. reverse))
 end
 
 function M.screenshot_tool()

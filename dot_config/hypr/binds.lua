@@ -141,11 +141,9 @@ hl.bind("super_l", shell.toggle_launcher, { release = true, description = "Launc
 
 hl.bind(mainMod .. " + v", shell.toggle_clipboard_manager, { description = "Clipboard manager" })
 
-hl.bind("alt + tab", function()
-	shell.window_switcher()
-end, { description = "Switch windows" })
+hl.bind("alt + tab", shell.window_switcher, { description = "Switch windows" })
 hl.bind("alt + shift + tab", function()
-	shell.window_switcher(false)
+	shell.window_switcher({ reverse = true })
 end, { description = "Switch windows (reverse order)" })
 
 hl.bind("print", shell.screenshot_tool, { description = "Screenshot tool" })
