@@ -1,16 +1,15 @@
-{{ if eq .chezmoi.hostname "aorus" }}
-# DO NOT CHANGE THIS FILE MANUALLY!
+{{ if eq .chezmoi.hostname "aorus" -}}
+# DO NOT CHANGE THIS FILE DIRECTLY!
 # Generated from chezmoi template
-# Use `chezmoi edit filename`
+# Use `chezmoi edit --apply filename`
 
 if status is-interactive
+    if [ $TERM = xterm-kitty ]
+        abbr -a --position command ssh kitten ssh
+    end
 
-	if [ $TERM = xterm-kitty ]
-		abbr -a --position command ssh kitten ssh
-	end
-
-	if command -v vivid >/dev/null 2>&1
-	set -gx LS_COLORS (vivid generate catppuccin-mocha)
-	end
+    if command -v vivid >/dev/null 2>&1
+        set -gx LS_COLORS (vivid generate catppuccin-mocha)
+    end
 end
-{{ end }}
+{{- end }}
