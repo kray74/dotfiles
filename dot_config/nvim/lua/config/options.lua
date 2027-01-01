@@ -5,6 +5,9 @@
 local o = vim.opt
 local ft = vim.filetype
 
+-- execute trusted .nvim.lua
+o.exrc = true
+
 -- show some invisible characters
 o.list = true
 o.listchars = {
