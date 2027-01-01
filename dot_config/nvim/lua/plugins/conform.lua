@@ -4,6 +4,7 @@ return {
     formatters_by_ft = {
       yaml = { "prettier" },
       json = { "prettier" },
+      luau = { "stylua" },
     },
   },
 }
