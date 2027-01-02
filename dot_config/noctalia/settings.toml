@@ -90,8 +90,12 @@ show_close_buttons = false
 terminal_colors = "standard"
 
 	[theme.templates]
-	builtin_ids = [ "gtk3", "gtk4", "hyprland", "qt" ]
+	builtin_ids = [ "gtk3", "gtk4", "qt" ]
 	community_ids = [ "bat", "fzf", "lazygit", "yazi" ]
+
+		[theme.templates.user.hyprland-palette]
+		input_path = "./templates/hyprland-palette.lua"
+		output_path = "$XDG_CONFIG_HOME/hypr/noctalia/palette.lua"
 
 [wallpaper]
 directory = "/home/kray/pictures/wallpapers"
