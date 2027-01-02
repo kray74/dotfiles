@@ -38,6 +38,12 @@ hl.window_rule({
 	border_color = colors.tertiary,
 })
 
+hl.window_rule({
+	name = "transparent-cut-windows",
+	match = { tag = "cut" },
+	opacity = 0.8,
+})
+
 -- Gaming
 
 hl.window_rule({

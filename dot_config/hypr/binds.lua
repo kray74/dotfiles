@@ -48,6 +48,19 @@ hl.define_submap("system", function()
 	auto_reset("j", hl.dsp.focus({ direction = "d" }), "Move focus down")
 	auto_reset("k", hl.dsp.focus({ direction = "u" }), "Move focus up")
 	auto_reset("l", hl.dsp.focus({ direction = "r" }), "Move focus right")
+	auto_reset("x", hl.dsp.window.tag({ tag = "cut" }), "Cut window")
+	auto_reset("p", function()
+		local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+		for _, window in ipairs(hl.get_windows({ tag = "cut" })) do
+			hl.dispatch(hl.dsp.window.move({ window = window, workspace = workspace }))
+			hl.dispatch(hl.dsp.window.tag({ window = window, tag = "-cut" }))
+		end
+	end, "Move cut-out windows here")
+	auto_reset("u", function()
+		for _, window in ipairs(hl.get_windows({ tag = "cut" })) do
+			hl.dispatch(hl.dsp.window.tag({ window = window, tag = "-cut" }))
+		end
+	end, "Undo cut windows")
 
 	-- move window between workspaces
 	auto_reset("alt + h", ws.move_window_to_previous_workspace, "Move window to the previous workspace")
