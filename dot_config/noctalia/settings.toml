@@ -91,7 +91,7 @@ terminal_colors = "standard"
 
 	[theme.templates]
 	builtin_ids = [ "gtk3", "gtk4", "hyprland", "qt" ]
-	community_ids = [ "zed", "bat", "fzf", "lazygit", "yazi" ]
+	community_ids = [ "bat", "fzf", "lazygit", "yazi" ]
 
 [wallpaper]
 directory = "/home/kray/pictures/wallpapers"
