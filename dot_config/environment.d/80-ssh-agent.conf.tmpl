@@ -1,0 +1,7 @@
+{{ if eq .chezmoi.hostname "aorus" -}}
+# DO NOT CHANGE THIS FILE DIRECTLY!
+# Generated from chezmoi template
+# Use `chezmoi edit --apply filename`
+
+SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
+{{- end }}
