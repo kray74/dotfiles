@@ -20,6 +20,10 @@ hl.config({
 		dim_around = 0.6,
 		-- for inactive windows (e.g. in window submap)
 		dim_strength = 0.5,
+
+		blur = {
+			variant = "frost",
+		},
 	},
 
 	group = {
