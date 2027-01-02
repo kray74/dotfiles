@@ -1,4 +1,4 @@
-local base = require("helpers")
+local ws = require("dynamic-workspaces")
 local manager = require("session").manager
 local shell = require("shell")
 local mainMod = "super"
@@ -6,22 +6,63 @@ local mainMod = "super"
 local terminal = "kitty"
 local browser = "flatpak run com.vivaldi.Vivaldi"
 
--- Applications
-hl.bind(mainMod .. " + 1", hl.dsp.exec_raw(manager .. terminal), { description = "Launch terminal" })
-hl.bind(mainMod .. " + 2", hl.dsp.exec_raw(manager .. browser), { description = "Launch browser" })
+-- Register bind action followed by a submap reset
+---@param key string
+---@param action function|HL.Dispatcher
+---@param description string
+---@return HL.Keybind
+local function auto_reset(key, action, description)
+	return hl.bind(key, function()
+		hl.dispatch(action)
+		hl.dispatch(hl.dsp.submap("reset"))
+	end, { description = description })
+end
 
--- Windows
-hl.bind(mainMod .. " + q", hl.dsp.window.close(), { description = "Close window" })
-hl.bind(mainMod .. " + g", hl.dsp.group.toggle(), { description = "Toggle window group" })
-hl.bind(mainMod .. " + f", hl.dsp.window.float(), { description = "Toggle window floating" })
-hl.bind(
-	mainMod .. " + alt + f",
-	hl.dsp.window.fullscreen({ mode = "fullscreen" }),
-	{ description = "Toggle window fullscreen" }
-)
-hl.bind(mainMod .. " + c", hl.dsp.window.center(), { description = "Center window" })
+hl.bind("super_l", function()
+	shell.hide_all_panels()
+	hl.dispatch(hl.dsp.submap("system"))
+end, { release = true, description = "+system" })
 
-hl.bind(mainMod .. " + w", hl.dsp.submap("window"), { description = "Window management mode" })
+hl.define_submap("system", function()
+	-- ignore not bound keys
+	hl.bind("catchall", hl.dsp.no_op())
+
+	-- quit submap mode
+	hl.bind("escape", hl.dsp.submap("reset"), { description = "Cancel" })
+
+	-- shell
+	auto_reset("super_l", shell.toggle_launcher, "Launcher")
+	auto_reset("v", shell.toggle_clipboard_manager, "Clipboard manager")
+
+	-- applications
+	auto_reset("1", hl.dsp.exec_raw(manager .. terminal), "Launch terminal")
+	auto_reset("2", hl.dsp.exec_raw(manager .. browser), "Launch browser")
+
+	-- windows
+	auto_reset("q", hl.dsp.window.close(), "Close window")
+	auto_reset("g", hl.dsp.group.toggle(), "Toggle window group")
+	auto_reset("f", hl.dsp.window.float(), "Toggle window floating")
+	auto_reset("shift + f", hl.dsp.window.fullscreen({ mode = "fullscreen" }), "Toggle window fullscreen")
+	auto_reset("c", hl.dsp.window.center(), "Center floating window")
+	auto_reset("h", hl.dsp.focus({ direction = "l" }), "Move focus left")
+	auto_reset("j", hl.dsp.focus({ direction = "d" }), "Move focus down")
+	auto_reset("k", hl.dsp.focus({ direction = "u" }), "Move focus up")
+	auto_reset("l", hl.dsp.focus({ direction = "r" }), "Move focus right")
+
+	-- move window between workspaces
+	auto_reset("alt + h", ws.move_window_to_previous_workspace, "Move window to the previous workspace")
+	auto_reset("alt + l", ws.move_window_to_next_workspace, "Move window to the next workspace")
+	auto_reset("alt + j", ws.move_window_to_special_workspace, "Move window to the scratchpad")
+	auto_reset("alt + k", function()
+		ws.move_window_to_special_workspace({ workspace = "game" })
+	end, "Move window to the game workspace")
+
+	-- other
+	auto_reset("s", hl.dsp.layout("swapsplit"), "swap split")
+	auto_reset("shift + s", hl.dsp.layout("togglesplit"), "toggle split")
+end)
+
+hl.bind(mainMod .. " + w", hl.dsp.submap("window"), { description = "+window" })
 hl.define_submap("window", function()
 	hl.bind("escape", hl.dsp.submap("reset"))
 
@@ -52,16 +93,16 @@ hl.define_submap("window", function()
 	)
 
 	hl.bind("alt + h", function()
-		base.move_window_to_previous_workspace({ follow = false })
+		ws.move_window_to_previous_workspace({ follow = false })
 	end, { description = "Silently move window to previous workspace" })
 	hl.bind("alt + j", function()
-		base.move_window_to_special_workspace({ follow = false })
+		ws.move_window_to_special_workspace({ follow = false })
 	end, { description = "Silently move window to the scratchpad" })
 	hl.bind("alt + k", function()
-		base.move_window_to_special_workspace({ workspace = "game", follow = false })
+		ws.move_window_to_special_workspace({ workspace = "game", follow = false })
 	end, { description = "Silently move window to the game workspace" })
 	hl.bind("alt + l", function()
-		base.move_window_to_next_workspace({ follow = false })
+		ws.move_window_to_next_workspace({ follow = false })
 	end, { description = "Silently move window to next workspace" })
 
 	hl.bind("q", hl.dsp.window.close(), { description = "Close window" })
@@ -92,30 +133,6 @@ hl.bind(mainMod .. " + j", hl.dsp.workspace.toggle_special("magic"), { descripti
 hl.bind(mainMod .. " + k", hl.dsp.workspace.toggle_special("game"), { description = "Toggle game workspace" })
 hl.bind(mainMod .. " + l", NextWorkspace, { description = "Next workspace" })
 
--- move window between workspaces
-hl.bind(
-	mainMod .. " + alt + h",
-	base.move_window_to_previous_workspace,
-	{ description = "Move window to the previous workspace" }
-)
-hl.bind(
-	mainMod .. " + alt + l",
-	base.move_window_to_next_workspace,
-	{ description = "Move window to the next workspace" }
-)
-hl.bind(
-	mainMod .. " + alt + j",
-	base.move_window_to_special_workspace,
-	{ description = "Move window to the scratchpad" }
-)
-hl.bind(mainMod .. " + alt + k", function()
-	base.move_window_to_special_workspace({ workspace = "game" })
-end, { description = "Move window to the game workspace" })
-
--- Other
-hl.bind(mainMod .. " + s", hl.dsp.layout("swapsplit"), { description = "swap split" })
-hl.bind(mainMod .. " + alt + s", hl.dsp.layout("togglesplit"), { description = "toggle split" })
-
 -- reserved for overview or something similar
 hl.bind(mainMod .. " + tab", hl.dsp.no_op(), { description = "Reserved for future use" })
 
@@ -137,10 +154,6 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- shell
-hl.bind("super_l", shell.toggle_launcher, { release = true, description = "Launcher" })
-
-hl.bind(mainMod .. " + v", shell.toggle_clipboard_manager, { description = "Clipboard manager" })
-
 hl.bind("alt + tab", shell.window_switcher, { description = "Switch windows" })
 hl.bind("alt + shift + tab", function()
 	shell.window_switcher({ reverse = true })
