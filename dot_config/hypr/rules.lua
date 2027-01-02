@@ -1,3 +1,5 @@
+local colors = require("noctalia/palette").colors
+
 -- "maximize" single window in workspace
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0 })
 hl.window_rule({
@@ -67,8 +69,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "highlight-xwayland",
 	match = { xwayland = true },
-	-- TODO: theme settings
-	border_color = "rgb(ffff00)",
+	border_color = colors.tertiary,
 })
 
 hl.window_rule({
