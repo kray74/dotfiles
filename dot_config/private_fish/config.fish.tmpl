@@ -3,6 +3,8 @@
 # Generated from chezmoi template
 # Use `chezmoi edit --apply filename`
 
+fish_add_path -pg "$HOME/.local/bin"
+
 if status is-interactive
     if [ $TERM = xterm-kitty ]
         abbr -a --position command ssh kitten ssh

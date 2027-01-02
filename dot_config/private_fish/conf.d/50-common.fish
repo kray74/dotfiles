@@ -19,6 +19,9 @@ if status is-interactive
     end
     set -gx EDITOR $VISUAL
 
+    # disable horizontal scroll in systemd utilities
+    set -gx SYSTEMD_LESS FRXMK
+
     if command -v zoxide >/dev/null 2>&1
         zoxide init fish | source
     end
