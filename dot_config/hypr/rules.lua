@@ -32,7 +32,14 @@ local drag_wayland = hl.window_rule({
 -- TODO: remove if no issues found with rule disabled
 drag_wayland:set_enabled(false)
 
--- gaming
+hl.window_rule({
+	name = "highlight-xwayland",
+	match = { xwayland = true },
+	border_color = colors.tertiary,
+})
+
+-- Gaming
+
 hl.window_rule({
 	name = "tag-steam-games",
 	match = { class = "^steam_app_.*" },
@@ -45,8 +52,8 @@ hl.window_rule({
 	tag = "+game",
 })
 
--- Catch wine games which starts in windowed mode and then goes fullscreen
--- Static effects wont be applied from window rules!
+-- catch wine games which starts in windowed mode and then goes fullscreen
+-- static effects wont be applied from window rules!
 hl.on("window.fullscreen", function(window)
 	if window.class:match("%.exe$") then
 		hl.dispatch(hl.dsp.window.tag({ tag = "+game", window = window }))
@@ -66,11 +73,7 @@ hl.window_rule({
 	immediate = true,
 })
 
-hl.window_rule({
-	name = "highlight-xwayland",
-	match = { xwayland = true },
-	border_color = colors.tertiary,
-})
+-- Applications
 
 hl.window_rule({
 	name = "openrgb-floating-settings",
